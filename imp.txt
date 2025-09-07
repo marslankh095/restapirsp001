@@ -1,0 +1,13 @@
+docker build -t my-spring-boot-app .
+
+
+cd C:\Users\Dell\Music\restapirsp
+
+
+docker ps
+
+docker stop <container_id>
+
+
+
+docker run -p 8080:8080 my-spring-boot-app

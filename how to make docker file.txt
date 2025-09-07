@@ -1,0 +1,11 @@
+New-Item -Path "Dockerfile" -ItemType "file" -Force
+
+
+FROM maven:3.8.8-eclipse-temurin-17
+WORKDIR /app
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
+COPY . .
+EXPOSE 8080
+# CMD ["sh", "-c", "mvn clean package && mvn spring-boot:run"]
+CMD ["mvn", "spring-boot:run"]
